@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d">
+  <title id="t">RoPE 회전 위치 인코딩</title>
+  <desc id="d">질의 벡터는 위치 m에 비례한 각도로, 키 벡터는 위치 n에 비례한 각도로 회전하며 두 벡터의 내적은 각도 차이 (m-n)θ에만 의존한다.</desc>
+  <rect width="960" height="420" fill="#f8fafc"/>
+  <text x="480" y="34" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#0f172a">RoPE: 위치를 "더하지" 않고 "회전"시킨다</text>
+  <g transform="translate(250,230)">
+    <line x1="-170" y1="0" x2="190" y2="0" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="0" y1="-160" x2="0" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="130" fill="none" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+    <line x1="0" y1="0" x2="130" y2="0" stroke="#64748b" stroke-width="3"/>
+    <text x="136" y="18" font-family="sans-serif" font-size="14" fill="#475569">원래 벡터 (위치 0)</text>
+    <line x1="0" y1="0" x2="106" y2="-75" stroke="#2563eb" stroke-width="4"/>
+    <text x="112" y="-82" font-family="sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">키 k (위치 n): nθ</text>
+    <line x1="0" y1="0" x2="-10" y2="-130" stroke="#dc2626" stroke-width="4"/>
+    <text x="-150" y="-138" font-family="sans-serif" font-size="14" font-weight="700" fill="#b91c1c">질의 q (위치 m): mθ</text>
+    <path d="M 60,-42 A 74,74 0 0 0 -6,-74" fill="none" stroke="#16a34a" stroke-width="3"/>
+    <text x="22" y="-86" font-family="sans-serif" font-size="14" font-weight="700" fill="#15803d">(m−n)θ</text>
+  </g>
+  <g font-family="sans-serif" font-size="15" fill="#0f172a">
+    <rect x="500" y="70" width="410" height="300" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="520" y="102" font-weight="700">핵심 성질</text>
+    <text x="520" y="132">1. 차원 2개를 한 쌍으로 묶어 2차원 평면 회전</text>
+    <text x="520" y="162">2. 쌍마다 회전 속도 θᵢ = 10000^(−2i/d) 가 다름</text>
+    <text x="520" y="192">3. 회전은 벡터 길이를 바꾸지 않음</text>
+    <text x="520" y="222">4. 점곱 q·k 는 절대 위치가 아니라</text>
+    <text x="540" y="246">상대 거리 m−n 에만 의존</text>
+    <text x="520" y="282">5. 적용 대상은 Q와 K (V에는 적용하지 않음)</text>
+    <text x="520" y="318">6. 별도의 위치 임베딩 표가 필요 없음</text>
+    <text x="520" y="352" fill="#475569" font-size="13">이미지 출처: 직접 제작</text>
+  </g>
+</svg>

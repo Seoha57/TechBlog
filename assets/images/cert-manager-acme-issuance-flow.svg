@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d">
+  <title id="t">cert-manager 인증서 발급 흐름</title>
+  <desc id="d">Ingress 또는 Certificate 리소스에서 CertificateRequest, ACME Order, Challenge를 거쳐 CA가 인증서를 발급하고 Secret에 저장되며 Ingress가 이를 사용한다.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="960" height="440" fill="#f8fafc"/>
+  <text x="480" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#0f172a">cert-manager: 선언한 Certificate가 Secret이 되기까지</text>
+  <g font-family="sans-serif" font-size="14" text-anchor="middle" fill="#0f172a">
+    <rect x="30" y="80" width="170" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="115" y="108" font-weight="700">Certificate</text><text x="115" y="128" font-size="12">원하는 도메인·갱신 정책</text>
+    <rect x="260" y="80" width="170" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="345" y="108" font-weight="700">CertificateRequest</text><text x="345" y="128" font-size="12">키 쌍 + CSR 제출</text>
+    <rect x="490" y="80" width="170" height="64" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="575" y="108" font-weight="700">Order</text><text x="575" y="128" font-size="12">ACME 주문(RFC 8555)</text>
+    <rect x="720" y="80" width="210" height="64" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="825" y="108" font-weight="700">Challenge</text><text x="825" y="128" font-size="12">HTTP-01 또는 DNS-01 증명</text>
+    <rect x="720" y="230" width="210" height="64" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="825" y="258" font-weight="700">ACME CA</text><text x="825" y="278" font-size="12">예: Let's Encrypt</text>
+    <rect x="490" y="230" width="170" height="64" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="575" y="258" font-weight="700">서명된 인증서</text><text x="575" y="278" font-size="12">Order 완료 후 수신</text>
+    <rect x="260" y="230" width="170" height="64" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="345" y="258" font-weight="700">TLS Secret</text><text x="345" y="278" font-size="12">tls.crt / tls.key</text>
+    <rect x="30" y="230" width="170" height="64" rx="10" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="115" y="258" font-weight="700">Ingress / Gateway</text><text x="115" y="278" font-size="12">Secret을 읽어 HTTPS 종료</text>
+    <rect x="30" y="350" width="400" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="230" y="374" font-weight="700">Issuer / ClusterIssuer</text><text x="230" y="394" font-size="12">누구에게 어떤 방식으로 발급받을지 정의 (계정 키 포함)</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="200" y1="112" x2="258" y2="112"/><line x1="430" y1="112" x2="488" y2="112"/><line x1="660" y1="112" x2="718" y2="112"/>
+    <line x1="825" y1="144" x2="825" y2="228"/><line x1="718" y1="262" x2="662" y2="262"/><line x1="488" y1="262" x2="432" y2="262"/><line x1="258" y1="262" x2="202" y2="262"/>
+    <line x1="230" y1="350" x2="345" y2="146" stroke-dasharray="5 4"/>
+  </g>
+  <text x="480" y="428" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#475569">이미지 출처: 직접 제작</text>
+</svg>
