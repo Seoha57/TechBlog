@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" role="img" aria-labelledby="title desc"><title id="title">어텐션과 Mamba 선택적 상태공간 모델의 정보 보관 방식 비교</title><desc id="desc">어텐션은 모든 이전 토큰의 키와 값을 저장해 길이에 따라 메모리가 늘어나고, Mamba는 고정 크기 상태를 토큰마다 입력 의존적인 Δ, B, C로 갱신해 메모리가 일정하게 유지되는 구조</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#3b5f9a"/></marker></defs><rect width="1100" height="480" rx="28" fill="#f4f7fd"/><g font-family="sans-serif"><text x="52" y="52" font-size="25" font-weight="700" fill="#1a2f55">모든 과거를 저장하는 어텐션 vs 요약 상태만 갱신하는 Mamba</text>
+<rect x="40" y="90" width="500" height="340" rx="14" fill="#fbe9e7" stroke="#d98b80"/><text x="290" y="122" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2f55">어텐션 (Transformer)</text>
+<g fill="#fff" stroke="#d98b80"><rect x="70" y="150" width="60" height="44" rx="8"/><rect x="140" y="150" width="60" height="44" rx="8"/><rect x="210" y="150" width="60" height="44" rx="8"/><rect x="280" y="150" width="60" height="44" rx="8"/><rect x="350" y="150" width="60" height="44" rx="8"/><rect x="420" y="150" width="60" height="44" rx="8" stroke-dasharray="4 3"/></g>
+<g font-size="12" fill="#1a2f55" text-anchor="middle"><text x="100" y="177">K,V 1</text><text x="170" y="177">K,V 2</text><text x="240" y="177">K,V 3</text><text x="310" y="177">K,V 4</text><text x="380" y="177">K,V 5</text><text x="450" y="177">K,V 6…</text></g>
+<text x="290" y="228" text-anchor="middle" font-size="13" fill="#1a2f55">새 토큰마다 저장된 모든 키·값을 다시 비교</text>
+<path d="M450 252 C450 280 100 280 100 252" stroke="#9b3b30" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="290" y="320" text-anchor="middle" font-size="13" fill="#9b3b30">길이 L이 늘면 비교 비용과 저장 메모리가 함께 증가</text>
+<text x="290" y="352" text-anchor="middle" font-size="13" fill="#546a8c">장점: 필요한 과거 토큰을 정확히 다시 찾아볼 수 있음</text>
+<text x="290" y="400" text-anchor="middle" font-size="13" fill="#546a8c">KV 캐시 크기 ∝ 토큰 수</text>
+<rect x="560" y="90" width="500" height="340" rx="14" fill="#e3f0e0" stroke="#78a870"/><text x="810" y="122" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2f55">Mamba (선택적 SSM)</text>
+<rect x="600" y="150" width="110" height="44" rx="8" fill="#fff" stroke="#78a870"/><text x="655" y="177" text-anchor="middle" font-size="13" fill="#1a2f55">입력 토큰 x_t</text>
+<rect x="760" y="140" width="260" height="64" rx="8" fill="#fff4d6" stroke="#d1a63a"/><text x="890" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2f55">x_t에서 Δ, B, C 계산</text><text x="890" y="187" text-anchor="middle" font-size="12" fill="#546a8c">무엇을 기억·잊을지 입력이 결정</text>
+<path d="M712 172 L756 172" stroke="#3b5f9a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="640" y="250" width="340" height="56" rx="10" fill="#fff" stroke="#78a870" stroke-width="2"/><text x="810" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2f55">고정 크기 상태 h</text><text x="810" y="296" text-anchor="middle" font-size="12" fill="#546a8c">h_t = Ā·h_(t-1) + B̄·x_t,  y_t = C·h_t</text>
+<path d="M890 206 L890 246" stroke="#3b5f9a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M810 308 C810 336 900 336 900 308" stroke="#78a870" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="810" y="356" text-anchor="middle" font-size="13" fill="#1a2f55">토큰마다 상태만 갱신, 과거 전체를 다시 보지 않음</text>
+<text x="810" y="384" text-anchor="middle" font-size="13" fill="#546a8c">추론 시 토큰당 계산·메모리가 길이와 무관</text>
+<text x="810" y="412" text-anchor="middle" font-size="13" fill="#9b3b30">한계: 요약 상태라 정확한 원문 복사·검색은 불리할 수 있음</text></g></svg>
