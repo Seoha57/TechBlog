@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-label="단일 벡터 검색과 ColBERT 후기 상호작용 비교">
+<style>text{font-family:sans-serif;font-size:15px;fill:#1f2937}.b{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.5}.g{fill:#dcfce7;stroke:#16a34a;stroke-width:1.5}.w{fill:#fef3c7;stroke:#d97706;stroke-width:1.5}.s{font-size:12px;fill:#4b5563}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#374151"/></marker></defs>
+<text x="20" y="28" style="font-size:18px;font-weight:bold">단일 벡터 vs 후기 상호작용(MaxSim)</text>
+<text x="30" y="62">① 단일 벡터(bi-encoder)</text>
+<rect class="b" x="30" y="75" width="150" height="40" rx="6"/><text x="48" y="100">질문 → 벡터 1개</text>
+<rect class="b" x="30" y="130" width="150" height="40" rx="6"/><text x="48" y="155">문서 → 벡터 1개</text>
+<line x1="180" y1="95" x2="260" y2="125" stroke="#374151" marker-end="url(#a)"/><line x1="180" y1="150" x2="260" y2="130" stroke="#374151" marker-end="url(#a)"/>
+<rect class="w" x="262" y="105" width="130" height="40" rx="6"/><text x="282" y="130">코사인 1회</text>
+<text x="30" y="205">② ColBERT(late interaction)</text>
+<rect class="g" x="30" y="220" width="190" height="40" rx="6"/><text x="42" y="245">질문 토큰 벡터 q1..qn</text>
+<rect class="g" x="30" y="280" width="190" height="40" rx="6"/><text x="42" y="305">문서 토큰 벡터 d1..dm</text>
+<line x1="220" y1="240" x2="330" y2="265" stroke="#374151" marker-end="url(#a)"/><line x1="220" y1="300" x2="330" y2="275" stroke="#374151" marker-end="url(#a)"/>
+<rect class="w" x="332" y="245" width="210" height="50" rx="6"/><text x="346" y="266">모든 (qi, dj) 내적 후</text><text x="346" y="285">qi마다 max → 합산</text>
+<line x1="542" y1="270" x2="600" y2="270" stroke="#374151" marker-end="url(#a)"/>
+<rect class="w" x="602" y="250" width="150" height="40" rx="6"/><text x="622" y="275">점수 = Σ max</text>
+<text x="430" y="105" class="s">문서 벡터는 미리 계산·저장(오프라인)</text>
+<text x="430" y="125" class="s">점수 계산은 가볍지만 정보가 한 벡터에 압축됨</text>
+<text x="30" y="360" class="s">문서 쪽 토큰 벡터도 오프라인에 미리 계산해 색인에 저장하고, 질문이 올 때 토큰 단위 매칭만 온라인으로 수행한다.</text>
+</svg>
