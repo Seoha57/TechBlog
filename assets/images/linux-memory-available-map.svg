@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-label="리눅스 메모리 구성과 MemAvailable 계산 도식">
+<style>text{font-family:sans-serif;font-size:15px;fill:#1f2937}.s{font-size:12px;fill:#4b5563}.g{fill:#dcfce7;stroke:#16a34a;stroke-width:1.5}.y{fill:#fef3c7;stroke:#d97706;stroke-width:1.5}.r{fill:#fee2e2;stroke:#dc2626;stroke-width:1.5}.b{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.5}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#374151"/></marker></defs>
+<text x="20" y="28" style="font-size:18px;font-weight:bold">MemTotal을 나누는 방법: 회수 가능 여부가 MemAvailable을 가른다</text>
+<rect class="g" x="30" y="55" width="130" height="70" rx="8"/><text x="60" y="85">MemFree</text><text x="45" y="106" class="s">완전히 빈 페이지</text>
+<rect class="g" x="170" y="55" width="260" height="70" rx="8"/><text x="200" y="85">페이지 캐시(파일 내용)</text><text x="185" y="106" class="s">깨끗한(clean) 페이지: 바로 버릴 수 있음</text>
+<rect class="y" x="440" y="55" width="130" height="70" rx="8"/><text x="458" y="85">Dirty 캐시</text><text x="448" y="106" class="s">디스크 기록 후 회수</text>
+<rect class="r" x="580" y="55" width="140" height="70" rx="8"/><text x="600" y="85">AnonPages</text><text x="590" y="106" class="s">힙·스택: 스왑 없으면 회수 불가</text>
+<rect class="r" x="730" y="55" width="140" height="70" rx="8"/><text x="765" y="85">Shmem</text><text x="738" y="106" class="s">tmpfs·공유 메모리</text>
+<text x="30" y="160" class="s">Cached 안에 Shmem이 포함되어 있어 Cached 숫자만 보면 회수 가능한 양을 과대평가할 수 있다</text>
+<line x1="95" y1="125" x2="95" y2="215" stroke="#374151" marker-end="url(#a)"/>
+<line x1="300" y1="125" x2="300" y2="215" stroke="#374151" marker-end="url(#a)"/>
+<line x1="505" y1="125" x2="400" y2="215" stroke="#374151" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<rect class="b" x="30" y="220" width="470" height="60" rx="8"/><text x="50" y="248">MemAvailable ≈ MemFree + 회수 가능한 캐시 + 회수 가능한 슬랩 − 예약분</text><text x="50" y="268" class="s">새 프로그램이 스왑 없이 쓸 수 있는 메모리의 커널 추정치 (/proc/meminfo)</text>
+<rect class="y" x="540" y="220" width="330" height="60" rx="8"/><text x="560" y="248">PSI memory: some / full</text><text x="560" y="268" class="s">대기 시간 비율(%)로 실제 압박을 직접 측정</text>
+<line x1="500" y1="250" x2="538" y2="250" stroke="#374151" marker-end="url(#a)"/>
+<text x="30" y="320">판단 순서: ① MemAvailable 추세 → ② Anon/Shmem 증가 여부 → ③ PSI·vmstat(si/so, wa) → ④ 프로세스별 RssAnon·Pss</text>
+<text x="30" y="350" class="s">free의 "used"나 "buff/cache"만으로 장애를 단정하지 않는다</text>
+</svg>
