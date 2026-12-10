@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="확산 모델의 순방향 노이즈 추가와 역방향 노이즈 제거 도식">
+<style>text{font-family:sans-serif;font-size:15px;fill:#1f2937}.s{font-size:12px;fill:#4b5563}.g{fill:#dcfce7;stroke:#16a34a;stroke-width:1.5}.y{fill:#fef3c7;stroke:#d97706;stroke-width:1.5}.r{fill:#fee2e2;stroke:#dc2626;stroke-width:1.5}.b{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.5}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#374151"/></marker></defs>
+<text x="20" y="28" style="font-size:18px;font-weight:bold">확산 모델: 망가뜨리는 길은 공식, 되돌리는 길은 학습</text>
+<rect class="g" x="20" y="60" width="150" height="70" rx="8"/><text x="55" y="90">x0 (원본)</text><text x="35" y="112" class="s">깨끗한 데이터</text>
+<rect class="y" x="250" y="60" width="150" height="70" rx="8"/><text x="285" y="90">xt (중간)</text><text x="263" y="112" class="s">신호 + 노이즈</text>
+<rect class="r" x="480" y="60" width="150" height="70" rx="8"/><text x="510" y="90">xT (끝)</text><text x="496" y="112" class="s">거의 순수한 노이즈</text>
+<line x1="170" y1="95" x2="248" y2="95" stroke="#374151" marker-end="url(#a)"/>
+<line x1="400" y1="95" x2="478" y2="95" stroke="#374151" marker-end="url(#a)"/>
+<text x="650" y="85">순방향 q: 고정된 공식</text><text x="650" y="105" class="s">xt = √ᾱt·x0 + √(1-ᾱt)·ε</text>
+<line x1="480" y1="150" x2="402" y2="150" stroke="#4f46e5" marker-end="url(#a)"/>
+<line x1="250" y1="150" x2="172" y2="150" stroke="#4f46e5" marker-end="url(#a)"/>
+<text x="650" y="165">역방향 pθ: 학습된 신경망</text><text x="650" y="185" class="s">εθ(xt, t)가 섞인 노이즈를 예측</text>
+<rect class="b" x="20" y="225" width="410" height="115" rx="8"/>
+<text x="40" y="253">학습 (한 스텝만 뽑아서)</text>
+<text x="40" y="277" class="s">① x0 샘플 ② t 무작위 ③ ε 뽑아 xt 만들기</text>
+<text x="40" y="299" class="s">④ 신경망이 ε을 맞히도록 MSE 손실 최소화</text>
+<text x="40" y="321" class="s">→ 1000단계를 다 돌리지 않아도 학습 가능</text>
+<rect class="b" x="470" y="225" width="410" height="115" rx="8"/>
+<text x="490" y="253">생성 (T단계 반복)</text>
+<text x="490" y="277" class="s">① xT = 표준 정규분포 노이즈에서 시작</text>
+<text x="490" y="299" class="s">② εθ로 노이즈를 조금 걷어 내며 x(t-1) 계산</text>
+<text x="490" y="321" class="s">③ x0까지 반복 → DDIM은 단계 수를 줄이는 방법</text>
+<text x="20" y="378">핵심: 한 번에 그리는 대신, 아주 작은 복원 문제를 여러 번 푼다</text>
+<text x="20" y="402" class="s">ᾱt = 첫 스텝부터 t까지 (1 - 노이즈 비율)의 누적 곱 (신호가 남은 정도)</text>
+</svg>
