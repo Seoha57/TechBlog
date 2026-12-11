@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc"><title id="title">요구사항 추적성 흐름</title><desc id="desc">요구사항에서 설계, 테스트 케이스, 실행 결과, 결함으로 이어지는 순방향 추적과 역방향 추적, 연결이 없는 요구사항과 테스트가 경고로 표시되는 구조</desc>
+<rect width="1100" height="420" fill="#fbfcfe"/>
+<g font-family="sans-serif" text-anchor="middle" fill="#1a2f55">
+<text x="550" y="34" font-size="20" font-weight="700">요구사항 추적성 매트릭스(RTM)의 연결 관계</text>
+<rect x="30" y="100" width="190" height="100" rx="14" fill="#dce6f7" stroke="#6f8cc0"/><text x="125" y="140" font-size="16" font-weight="700">요구사항</text><text x="125" y="168" font-size="13">REQ-REFUND-001</text>
+<rect x="270" y="100" width="190" height="100" rx="14" fill="#e3f0e0" stroke="#78a870"/><text x="365" y="140" font-size="16" font-weight="700">설계·구현</text><text x="365" y="168" font-size="13">API·코드 변경</text>
+<rect x="510" y="100" width="190" height="100" rx="14" fill="#e3f0e0" stroke="#78a870"/><text x="605" y="140" font-size="16" font-weight="700">테스트 케이스</text><text x="605" y="168" font-size="13">@req("REQ-...")</text>
+<rect x="750" y="100" width="150" height="100" rx="14" fill="#fff3d6" stroke="#d1a43f"/><text x="825" y="140" font-size="16" font-weight="700">실행 결과</text><text x="825" y="168" font-size="13">통과 / 실패</text>
+<rect x="930" y="100" width="150" height="100" rx="14" fill="#fbe9e7" stroke="#d98b80"/><text x="1005" y="140" font-size="16" font-weight="700">결함</text><text x="1005" y="168" font-size="13">BUG-482</text>
+<g stroke="#3a5a9a" stroke-width="2.5" fill="none"><path d="M220 130 H268"/><path d="M460 130 H508"/><path d="M700 130 H748"/><path d="M900 130 H928"/></g>
+<text x="550" y="80" font-size="14" fill="#3a5a9a">순방향 추적: 요구사항이 검증됐는가</text>
+<path d="M1005 215 V270 H125 V205" stroke="#b5503f" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
+<text x="560" y="292" font-size="14" fill="#b5503f">역방향 추적: 결함·실패 테스트가 어떤 요구사항에 닿는가</text>
+<rect x="60" y="320" width="440" height="70" rx="12" fill="#fff" stroke="#b5503f" stroke-dasharray="6 4"/><text x="280" y="350" font-size="14" font-weight="700" fill="#b5503f">연결 테스트가 없는 요구사항 = 미검증</text><text x="280" y="372" font-size="12">예: REQ-REFUND-002 (부분 환불)</text>
+<rect x="560" y="320" width="440" height="70" rx="12" fill="#fff" stroke="#b5503f" stroke-dasharray="6 4"/><text x="780" y="350" font-size="14" font-weight="700" fill="#b5503f">요구사항에 닿지 않는 테스트 = 고아 테스트</text><text x="780" y="372" font-size="12">예: 폐기된 기능을 검증하는 TC</text>
+</g></svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc"><title id="title">Oracle 인덱스 유형 구조 비교</title><desc id="desc">B-tree는 정렬된 리프에 키와 ROWID를 저장하고, 함수 기반 인덱스는 식의 결과를 키로 저장하며, 비트맵 인덱스는 값별 비트 배열로 행을 표시하는 구조</desc>
+<rect width="1100" height="440" fill="#fbfcfe"/>
+<g font-family="sans-serif" text-anchor="middle" fill="#1a2f55">
+<text x="550" y="32" font-size="20" font-weight="700">세 가지 인덱스가 데이터를 담는 방식</text>
+<rect x="20" y="55" width="340" height="360" rx="14" fill="#f2f6fc" stroke="#6f8cc0"/>
+<text x="190" y="85" font-size="16" font-weight="700">B-tree 인덱스</text>
+<rect x="140" y="105" width="100" height="36" rx="8" fill="#dce6f7" stroke="#6f8cc0"/><text x="190" y="128" font-size="13">루트</text>
+<rect x="60" y="180" width="100" height="36" rx="8" fill="#dce6f7" stroke="#6f8cc0"/><text x="110" y="203" font-size="13">브랜치</text>
+<rect x="220" y="180" width="100" height="36" rx="8" fill="#dce6f7" stroke="#6f8cc0"/><text x="270" y="203" font-size="13">브랜치</text>
+<g stroke="#3a5a9a" stroke-width="2"><path d="M170 141 L110 180"/><path d="M210 141 L270 180"/></g>
+<rect x="40" y="260" width="90" height="50" rx="8" fill="#e3f0e0" stroke="#78a870"/><text x="85" y="282" font-size="12">리프</text><text x="85" y="299" font-size="11">키+ROWID</text>
+<rect x="140" y="260" width="90" height="50" rx="8" fill="#e3f0e0" stroke="#78a870"/><text x="185" y="282" font-size="12">리프</text><text x="185" y="299" font-size="11">키+ROWID</text>
+<rect x="240" y="260" width="90" height="50" rx="8" fill="#e3f0e0" stroke="#78a870"/><text x="285" y="282" font-size="12">리프</text><text x="285" y="299" font-size="11">키+ROWID</text>
+<g stroke="#3a5a9a" stroke-width="2"><path d="M90 216 L85 260"/><path d="M130 216 L185 260"/><path d="M250 216 L240 260"/><path d="M290 216 L285 260"/></g>
+<path d="M130 285 H140 M230 285 H240" stroke="#78a870" stroke-width="2"/>
+<text x="190" y="345" font-size="12">정렬된 리프가 서로 연결되어</text><text x="190" y="363" font-size="12">동등·범위·정렬 질의에 강함</text><text x="190" y="395" font-size="12" fill="#3a5a9a">기본값, 높은 선택도에 적합</text>
+<rect x="380" y="55" width="340" height="360" rx="14" fill="#fff8e8" stroke="#d1a43f"/>
+<text x="550" y="85" font-size="16" font-weight="700">함수 기반 인덱스</text>
+<rect x="410" y="110" width="280" height="50" rx="8" fill="#fff" stroke="#d1a43f"/><text x="550" y="131" font-size="12">원본 컬럼 email</text><text x="550" y="149" font-size="12">Kim@Example.com</text>
+<path d="M550 160 V195" stroke="#a37a1a" stroke-width="2.5"/><text x="550" y="188" font-size="12" fill="#a37a1a" dx="75">UPPER(email)</text>
+<rect x="410" y="200" width="280" height="50" rx="8" fill="#fff3d6" stroke="#d1a43f"/><text x="550" y="221" font-size="12">인덱스 키(식의 결과)</text><text x="550" y="239" font-size="12">KIM@EXAMPLE.COM → ROWID</text>
+<text x="550" y="290" font-size="12">질의의 식 UPPER(email)이</text><text x="550" y="308" font-size="12">인덱스 식과 같아야 사용 가능</text>
+<text x="550" y="345" font-size="12">컬럼에 함수를 씌운 조건의</text><text x="550" y="363" font-size="12">풀 스캔을 피하는 용도</text><text x="550" y="395" font-size="12" fill="#a37a1a">식 불일치 시 인덱스 미사용</text>
+<rect x="740" y="55" width="340" height="360" rx="14" fill="#fdf1ef" stroke="#d98b80"/>
+<text x="910" y="85" font-size="16" font-weight="700">비트맵 인덱스</text>
+<text x="800" y="120" font-size="12">행 번호</text><text x="880" y="120" font-size="12">1</text><text x="920" y="120" font-size="12">2</text><text x="960" y="120" font-size="12">3</text><text x="1000" y="120" font-size="12">4</text><text x="1040" y="120" font-size="12">5</text>
+<rect x="760" y="135" width="300" height="34" rx="6" fill="#fff" stroke="#d98b80"/><text x="800" y="157" font-size="12">NEW</text><text x="880" y="157" font-size="13">1</text><text x="920" y="157" font-size="13">0</text><text x="960" y="157" font-size="13">0</text><text x="1000" y="157" font-size="13">1</text><text x="1040" y="157" font-size="13">0</text>
+<rect x="760" y="175" width="300" height="34" rx="6" fill="#fff" stroke="#d98b80"/><text x="800" y="197" font-size="12">PAID</text><text x="880" y="197" font-size="13">0</text><text x="920" y="197" font-size="13">1</text><text x="960" y="197" font-size="13">1</text><text x="1000" y="197" font-size="13">0</text><text x="1040" y="197" font-size="13">0</text>
+<rect x="760" y="215" width="300" height="34" rx="6" fill="#fff" stroke="#d98b80"/><text x="800" y="237" font-size="12">SHIPPED</text><text x="880" y="237" font-size="13">0</text><text x="920" y="237" font-size="13">0</text><text x="960" y="237" font-size="13">0</text><text x="1000" y="237" font-size="13">0</text><text x="1040" y="237" font-size="13">1</text>
+<text x="910" y="285" font-size="12">여러 조건은 비트 배열의 AND/OR 연산</text>
+<text x="910" y="345" font-size="12">한 행을 바꾸면 같은 값의 비트 조각이</text><text x="910" y="363" font-size="12">함께 잠겨 동시 DML에 불리</text><text x="910" y="395" font-size="12" fill="#b5503f">낮은 카디널리티·읽기 중심 분석에 적합</text>
+</g></svg>

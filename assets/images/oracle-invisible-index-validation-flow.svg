@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc"><title id="title">인비저블 인덱스 검증 절차</title><desc id="desc">삭제 후보 인덱스를 인비저블로 전환해 관찰한 뒤 삭제하거나 VISIBLE로 복구하는 절차와, 새 인덱스를 인비저블로 만들어 세션 단위로 시험한 뒤 공개하는 절차</desc>
+<rect width="1100" height="440" fill="#fbfcfe"/>
+<g font-family="sans-serif" text-anchor="middle" fill="#1a2f55">
+<text x="550" y="32" font-size="20" font-weight="700">인비저블 인덱스로 하는 두 가지 안전한 변경</text>
+<text x="550" y="68" font-size="15" font-weight="700" fill="#3a5a9a">A. 삭제 전 검증</text>
+<rect x="30" y="85" width="200" height="90" rx="12" fill="#dce6f7" stroke="#6f8cc0"/><text x="130" y="120" font-size="14" font-weight="700">1. 후보 선정</text><text x="130" y="145" font-size="12">사용 이력·실행 계획</text>
+<rect x="270" y="85" width="200" height="90" rx="12" fill="#dce6f7" stroke="#6f8cc0"/><text x="370" y="120" font-size="14" font-weight="700">2. INVISIBLE 전환</text><text x="370" y="145" font-size="12">DML 유지 비용은 계속</text>
+<rect x="510" y="85" width="200" height="90" rx="12" fill="#fff3d6" stroke="#d1a43f"/><text x="610" y="120" font-size="14" font-weight="700">3. 한 업무 주기 관찰</text><text x="610" y="145" font-size="12">계획·응답시간 점검</text>
+<rect x="750" y="70" width="160" height="50" rx="12" fill="#e3f0e0" stroke="#78a870"/><text x="830" y="100" font-size="13" font-weight="700">이상 없음 → DROP</text>
+<rect x="750" y="140" width="160" height="50" rx="12" fill="#fbe9e7" stroke="#d98b80"/><text x="830" y="170" font-size="13" font-weight="700">문제 → VISIBLE 복구</text>
+<g stroke="#3a5a9a" stroke-width="2.5" fill="none"><path d="M230 130 H268"/><path d="M470 130 H508"/><path d="M710 115 L748 95"/><path d="M710 145 L748 165"/></g>
+<line x1="30" y1="225" x2="1070" y2="225" stroke="#c5cfe0" stroke-dasharray="6 5"/>
+<text x="550" y="260" font-size="15" font-weight="700" fill="#3a5a9a">B. 도입 전 검증</text>
+<rect x="30" y="278" width="200" height="90" rx="12" fill="#dce6f7" stroke="#6f8cc0"/><text x="130" y="313" font-size="14" font-weight="700">1. 인덱스 설계</text><text x="130" y="338" font-size="12">등치 컬럼 앞, 범위 뒤</text>
+<rect x="270" y="278" width="200" height="90" rx="12" fill="#dce6f7" stroke="#6f8cc0"/><text x="370" y="313" font-size="14" font-weight="700">2. INVISIBLE ONLINE 생성</text><text x="370" y="338" font-size="12">다른 세션 계획은 불변</text>
+<rect x="510" y="278" width="200" height="90" rx="12" fill="#fff3d6" stroke="#d1a43f"/><text x="610" y="313" font-size="14" font-weight="700">3. 세션에서만 시험</text><text x="610" y="338" font-size="12">optimizer_use_invisible_indexes</text>
+<rect x="750" y="278" width="200" height="90" rx="12" fill="#e3f0e0" stroke="#78a870"/><text x="850" y="313" font-size="14" font-weight="700">4. 효과 확인 → VISIBLE</text><text x="850" y="338" font-size="12">공개 후 DML 영향 관찰</text>
+<g stroke="#3a5a9a" stroke-width="2.5" fill="none"><path d="M230 323 H268"/><path d="M470 323 H508"/><path d="M710 323 H748"/></g>
+<text x="550" y="410" font-size="12">숨겨도 인덱스는 DML마다 갱신되며, 유일 제약은 계속 강제됨</text>
+</g></svg>
