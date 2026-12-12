@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="리눅스 CPU 실행 큐와 지표 도식">
+<style>text{font-family:sans-serif;font-size:15px;fill:#1f2937}.s{font-size:12px;fill:#4b5563}.g{fill:#dcfce7;stroke:#16a34a;stroke-width:1.5}.y{fill:#fef3c7;stroke:#d97706;stroke-width:1.5}.r{fill:#fee2e2;stroke:#dc2626;stroke-width:1.5}.b{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.5}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#374151"/></marker></defs>
+<text x="20" y="28" style="font-size:18px;font-weight:bold">작업은 실행 큐에서 코어를 기다린다: 사용률과 기다림은 다른 숫자</text>
+<rect class="y" x="20" y="55" width="250" height="110" rx="8"/>
+<text x="40" y="82">실행 큐 (R 상태 대기)</text>
+<rect class="y" x="40" y="96" width="36" height="26" rx="4"/><rect class="y" x="82" y="96" width="36" height="26" rx="4"/><rect class="y" x="124" y="96" width="36" height="26" rx="4"/><rect class="y" x="166" y="96" width="36" height="26" rx="4"/>
+<text x="40" y="146" class="s">코어 수보다 많으면 줄이 생긴다</text>
+<rect class="g" x="330" y="55" width="190" height="110" rx="8"/>
+<text x="350" y="82">CPU 코어 (4개)</text><text x="350" y="108" class="s">한 순간에 코어당 1작업 실행</text><text x="350" y="130" class="s">타임슬라이스로 번갈아 배정</text>
+<line x1="270" y1="110" x2="328" y2="110" stroke="#374151" marker-end="url(#a)"/>
+<rect class="b" x="580" y="55" width="300" height="110" rx="8"/>
+<text x="600" y="82">D 상태 (입출력 대기)</text><text x="600" y="108" class="s">디스크·NFS 완료까지 깨울 수 없음</text><text x="600" y="130" class="s">CPU를 쓰지 않아도 load에 포함</text>
+<rect class="r" x="20" y="200" width="270" height="130" rx="8"/>
+<text x="40" y="228">load average (1·5·15분)</text><text x="40" y="252" class="s">= R 상태 + D 상태 작업 수의</text><text x="40" y="272" class="s">지수 이동 평균. 천천히 움직인다</text><text x="40" y="300" class="s">단독으로는 CPU 부족을 증명 못 함</text>
+<rect class="b" x="315" y="200" width="270" height="130" rx="8"/>
+<text x="335" y="228">/proc/stat 차분</text><text x="335" y="252" class="s">user · system · idle · iowait</text><text x="335" y="272" class="s">irq · softirq · steal 비율</text><text x="335" y="300" class="s">CPU 시간이 어디에 쓰였나</text>
+<rect class="g" x="610" y="200" width="270" height="130" rx="8"/>
+<text x="630" y="228">기다림을 직접 재는 지표</text><text x="630" y="252" class="s">schedstat: 실행 큐 대기 시간</text><text x="630" y="272" class="s">PSI cpu: some 비율</text><text x="630" y="300" class="s">cpu.stat: 스로틀링 횟수</text>
+<text x="20" y="372">판단 순서: ① PSI·대기 시간으로 영향 확인 → ② 사용률 분류로 원인 칸 확인 → ③ D 상태·스로틀링·코어별 쏠림 배제</text>
+<text x="20" y="398" class="s">사용률이 높아도 기다림이 없으면 건강하고, 사용률이 낮아도 한 코어·제한 때문에 막힐 수 있다</text>
+</svg>
