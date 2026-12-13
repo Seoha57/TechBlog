@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="t d">
+  <title id="t">동등 분할과 경계값 분석</title>
+  <desc id="d">입력 값 축을 무효, 유료, 무료 세 동등 클래스로 나누고 각 경계 양쪽 값을 테스트 값으로 고르는 구조</desc>
+  <rect width="900" height="360" fill="#f8fafc"/>
+  <text x="450" y="34" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a">주문 금액 입력 축: 동등 분할 → 경계값 선택</text>
+  <rect x="40" y="70" width="170" height="90" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="125" y="105" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#7f1d1d">무효 클래스</text>
+  <text x="125" y="130" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#7f1d1d">금액 &lt; 0 → 오류</text>
+  <rect x="210" y="70" width="330" height="90" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="375" y="105" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e3a8a">유효·유료 클래스</text>
+  <text x="375" y="130" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1e3a8a">0 ~ 49,999 → 배송비 3,000원</text>
+  <rect x="540" y="70" width="320" height="90" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="700" y="105" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#14532d">유효·무료 클래스</text>
+  <text x="700" y="130" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#14532d">50,000 이상 → 배송비 0원</text>
+  <line x1="40" y1="200" x2="860" y2="200" stroke="#334155" stroke-width="2"/>
+  <g font-family="sans-serif" font-size="13" fill="#0f172a" text-anchor="middle">
+    <line x1="210" y1="160" x2="210" y2="215" stroke="#475569" stroke-dasharray="4 3"/>
+    <line x1="540" y1="160" x2="540" y2="215" stroke="#475569" stroke-dasharray="4 3"/>
+    <circle cx="190" cy="200" r="7" fill="#b91c1c"/><text x="190" y="232">-1</text>
+    <circle cx="230" cy="200" r="7" fill="#1d4ed8"/><text x="230" y="232">0</text>
+    <circle cx="258" cy="200" r="5" fill="#64748b"/><text x="258" y="232">1</text>
+    <circle cx="520" cy="200" r="7" fill="#1d4ed8"/><text x="520" y="232">49,999</text>
+    <circle cx="560" cy="200" r="7" fill="#15803d"/><text x="560" y="232">50,000</text>
+    <circle cx="590" cy="200" r="5" fill="#64748b"/><text x="590" y="232">50,001</text>
+    <circle cx="375" cy="200" r="6" fill="#94a3b8"/><text x="375" y="232">대표값 25,000</text>
+  </g>
+  <text x="450" y="280" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#0f172a">경계마다 "경계 바로 바깥 / 경계 위 / 경계 바로 안쪽" 값을 고른다 (2값 또는 3값 방식)</text>
+  <text x="450" y="310" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">클래스 안쪽 값은 같은 규칙을 타므로 대표값 1개면 충분하고, 오류는 경계 근처에 몰린다</text>
+  <text x="450" y="345" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748b">그림 속 값은 이 글의 가상 예시입니다</text>
+</svg>
