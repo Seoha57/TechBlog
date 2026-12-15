@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d">
+  <title id="t">크로스 브라우저 테스트 매트릭스 흐름</title>
+  <desc id="d">지원 정책에서 지원 매트릭스를 정하고, 하나의 테스트 코드를 Playwright 프로젝트인 Chromium, Firefox, WebKit과 모바일 설정으로 실행해 결과를 모으는 흐름</desc>
+  <rect width="900" height="400" fill="#f8fafc"/>
+  <text x="450" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a">정책 → 매트릭스 → 한 벌의 테스트 → 프로젝트별 결과</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#475569"/></marker></defs>
+  <rect x="30" y="80" width="170" height="70" rx="8" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="115" y="108" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#312e81">지원 정책</text>
+  <text x="115" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#312e81">.browserslistrc</text>
+  <rect x="250" y="80" width="170" height="70" rx="8" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="335" y="108" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#312e81">지원 매트릭스</text>
+  <text x="335" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#312e81">1~3등급 · 미지원</text>
+  <rect x="470" y="80" width="170" height="70" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="555" y="108" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#713f12">테스트 코드 한 벌</text>
+  <text x="555" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#713f12">tests/*.spec.ts</text>
+  <rect x="690" y="80" width="180" height="70" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="780" y="108" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#713f12">playwright.config.ts</text>
+  <text x="780" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#713f12">projects 목록</text>
+  <path d="M200 115 H248" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M420 115 H468" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M640 115 H688" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <g font-family="sans-serif" font-size="13" font-weight="bold">
+    <rect x="60" y="230" width="140" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="130" y="260" text-anchor="middle" fill="#14532d">Chromium</text>
+    <rect x="220" y="230" width="140" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="290" y="260" text-anchor="middle" fill="#14532d">Firefox</text>
+    <rect x="380" y="230" width="140" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="450" y="260" text-anchor="middle" fill="#14532d">WebKit</text>
+    <rect x="540" y="230" width="140" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="610" y="260" text-anchor="middle" fill="#14532d">모바일 에뮬레이션</text>
+    <rect x="700" y="230" width="150" height="50" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+    <text x="775" y="260" text-anchor="middle" fill="#7c2d12">실기기 수동 점검</text>
+  </g>
+  <path d="M780 150 V190 H130 V228" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M290 190 V228 M450 190 V228 M610 190 V228" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="200" y="320" width="500" height="55" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="450" y="344" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#7f1d1d">프로젝트별 결과 비교: 한 엔진에서만 실패하면 엔진 차이로 좁힌다</text>
+  <text x="450" y="364" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#7f1d1d">통과 · 알려진 제한 기록 · 수정 티켓 구분</text>
+  <path d="M130 280 V300 H450 V318 M290 280 V300 M450 280 V300 M610 280 V300 H450" stroke="#475569" stroke-width="2" fill="none"/>
+  <path d="M775 280 V300 H450" stroke="#475569" stroke-width="2" fill="none"/>
+</svg>
