@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="t d">
+  <title id="t">SQL의 3값 논리와 WHERE 절의 통과 규칙</title>
+  <desc id="d">비교 결과는 TRUE, FALSE, UNKNOWN 세 가지이며, AND와 OR의 진리표에서 UNKNOWN이 어떻게 전파되는지와 WHERE 절은 TRUE인 행만 통과시킨다는 규칙을 보여 준다.</desc>
+  <rect width="900" height="420" fill="#f8fafc"/>
+  <text x="450" y="34" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a">NULL이 끼면 참·거짓 외에 '모름(UNKNOWN)'이 생긴다</text>
+  <g font-family="sans-serif" font-size="14" fill="#0f172a">
+    <text x="40" y="76" font-weight="bold">AND</text>
+    <rect x="40" y="86" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="85" y="108" text-anchor="middle">AND</text>
+    <rect x="130" y="86" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="175" y="108" text-anchor="middle">TRUE</text>
+    <rect x="220" y="86" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="265" y="108" text-anchor="middle">FALSE</text>
+    <rect x="310" y="86" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="355" y="108" text-anchor="middle">UNKNOWN</text>
+    <rect x="40" y="120" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="85" y="142" text-anchor="middle">TRUE</text>
+    <rect x="130" y="120" width="90" height="34" fill="#dcfce7" stroke="#94a3b8"/><text x="175" y="142" text-anchor="middle">TRUE</text>
+    <rect x="220" y="120" width="90" height="34" fill="#fee2e2" stroke="#94a3b8"/><text x="265" y="142" text-anchor="middle">FALSE</text>
+    <rect x="310" y="120" width="90" height="34" fill="#fef9c3" stroke="#94a3b8"/><text x="355" y="142" text-anchor="middle">UNKNOWN</text>
+    <rect x="40" y="154" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="85" y="176" text-anchor="middle">FALSE</text>
+    <rect x="130" y="154" width="90" height="34" fill="#fee2e2" stroke="#94a3b8"/><text x="175" y="176" text-anchor="middle">FALSE</text>
+    <rect x="220" y="154" width="90" height="34" fill="#fee2e2" stroke="#94a3b8"/><text x="265" y="176" text-anchor="middle">FALSE</text>
+    <rect x="310" y="154" width="90" height="34" fill="#fee2e2" stroke="#94a3b8"/><text x="355" y="176" text-anchor="middle">FALSE</text>
+    <rect x="40" y="188" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="85" y="210" text-anchor="middle">UNKNOWN</text>
+    <rect x="130" y="188" width="90" height="34" fill="#fef9c3" stroke="#94a3b8"/><text x="175" y="210" text-anchor="middle">UNKNOWN</text>
+    <rect x="220" y="188" width="90" height="34" fill="#fee2e2" stroke="#94a3b8"/><text x="265" y="210" text-anchor="middle">FALSE</text>
+    <rect x="310" y="188" width="90" height="34" fill="#fef9c3" stroke="#94a3b8"/><text x="355" y="210" text-anchor="middle">UNKNOWN</text>
+
+    <text x="470" y="76" font-weight="bold">OR</text>
+    <rect x="470" y="86" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="515" y="108" text-anchor="middle">OR</text>
+    <rect x="560" y="86" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="605" y="108" text-anchor="middle">TRUE</text>
+    <rect x="650" y="86" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="695" y="108" text-anchor="middle">FALSE</text>
+    <rect x="740" y="86" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="785" y="108" text-anchor="middle">UNKNOWN</text>
+    <rect x="470" y="120" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="515" y="142" text-anchor="middle">TRUE</text>
+    <rect x="560" y="120" width="90" height="34" fill="#dcfce7" stroke="#94a3b8"/><text x="605" y="142" text-anchor="middle">TRUE</text>
+    <rect x="650" y="120" width="90" height="34" fill="#dcfce7" stroke="#94a3b8"/><text x="695" y="142" text-anchor="middle">TRUE</text>
+    <rect x="740" y="120" width="90" height="34" fill="#dcfce7" stroke="#94a3b8"/><text x="785" y="142" text-anchor="middle">TRUE</text>
+    <rect x="470" y="154" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="515" y="176" text-anchor="middle">FALSE</text>
+    <rect x="560" y="154" width="90" height="34" fill="#dcfce7" stroke="#94a3b8"/><text x="605" y="176" text-anchor="middle">TRUE</text>
+    <rect x="650" y="154" width="90" height="34" fill="#fee2e2" stroke="#94a3b8"/><text x="695" y="176" text-anchor="middle">FALSE</text>
+    <rect x="740" y="154" width="90" height="34" fill="#fef9c3" stroke="#94a3b8"/><text x="785" y="176" text-anchor="middle">UNKNOWN</text>
+    <rect x="470" y="188" width="90" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="515" y="210" text-anchor="middle">UNKNOWN</text>
+    <rect x="560" y="188" width="90" height="34" fill="#dcfce7" stroke="#94a3b8"/><text x="605" y="210" text-anchor="middle">TRUE</text>
+    <rect x="650" y="188" width="90" height="34" fill="#fef9c3" stroke="#94a3b8"/><text x="695" y="210" text-anchor="middle">UNKNOWN</text>
+    <rect x="740" y="188" width="90" height="34" fill="#fef9c3" stroke="#94a3b8"/><text x="785" y="210" text-anchor="middle">UNKNOWN</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#0f172a">
+    <rect x="40" y="250" width="790" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="60" y="276">NULL = 1, NULL = NULL, NULL &lt;&gt; 'GOLD' 처럼 NULL이 낀 비교의 결과는 항상 UNKNOWN</text>
+    <text x="60" y="300">NOT UNKNOWN 도 UNKNOWN 이므로, 조건을 뒤집어도 '모르는 행'은 돌아오지 않는다</text>
+    <rect x="40" y="330" width="790" height="64" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="60" y="356" font-weight="bold">WHERE · ON · HAVING 은 결과가 TRUE 인 행만 통과시킨다</text>
+    <text x="60" y="380">UNKNOWN 은 FALSE 와 같이 버려진다 (CHECK 제약은 반대로 FALSE 만 거부한다)</text>
+  </g>
+</svg>
