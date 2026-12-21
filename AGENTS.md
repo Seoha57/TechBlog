@@ -116,6 +116,12 @@ $body = ($t -split '(?m)^---\r?$')[2]
 3. 해당 **전체 커밋 SHA**의 GitHub Pages Actions 워크플로가 `completed/success`
 4. 두 새 글의 정확한 라이브 URL을 직접 요청해 HTTP 200 확인
 
+네 가지가 모두 성공한 뒤 네이버에 새 글 주소를 IndexNow로 알린다. 기존 글 본문을 고쳤을 때도 그 글 주소로 똑같이 실행한다. 응답이 200 또는 202면 성공이다. 실패하면 한 번만 다시 시도하고, 그래도 안 되면 응답 코드를 완료 보고에 적는다. 이 단계의 실패는 글 게시 완료를 막지 않는다. `--all`(사이트맵 전체 전송)은 사용자가 요청할 때만 쓰고, 루트의 32자리 `.txt` 키 파일은 지우지 않는다.
+
+```bash
+python3 _scripts/indexnow.py https://seoha57.github.io/TechBlog/{category}/{slug1}/ https://seoha57.github.io/TechBlog/{category}/{slug2}/
+```
+
 Pages 확인 예시:
 
 ```powershell
@@ -135,7 +141,7 @@ Invoke-WebRequest -UseBasicParsing -Uri 'https://seoha57.github.io/TechBlog/{cat
 
 ## 완료 보고 형식
 
-완료 후에는 각 글의 카테고리, 제목, 한 줄 핵심 주제, 본문 글자 수, 그림·코드 블록 수, 라이브 URL, 전체 커밋 SHA, Pages 성공 및 HTTP 200 확인 사실을 짧게 남긴다. 아직 모든 기준을 통과하지 못했다면 완료 보고를 남기지 말고 작업을 계속한다.
+완료 후에는 각 글의 카테고리, 제목, 한 줄 핵심 주제, 본문 글자 수, 그림·코드 블록 수, 라이브 URL, 전체 커밋 SHA, Pages 성공 및 HTTP 200 확인 사실, IndexNow 응답 코드를 짧게 남긴다. 아직 모든 기준을 통과하지 못했다면 완료 보고를 남기지 말고 작업을 계속한다.
 
 ## 세션 인수인계
 
