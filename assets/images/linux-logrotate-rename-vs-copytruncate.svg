@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="logrotate create 방식과 copytruncate 방식의 파일 처리 흐름 비교">
+  <style>
+    text{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-size:15px;fill:#1f2937}
+    .t{font-size:19px;font-weight:700}
+    .box{fill:#eef2ff;stroke:#4f46e5;stroke-width:2;rx:8}
+    .ok{fill:#ecfdf5;stroke:#059669;stroke-width:2;rx:8}
+    .warn{fill:#fef2f2;stroke:#dc2626;stroke-width:2;rx:8}
+    .ln{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#a)}
+  </style>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="960" height="420" fill="#ffffff"/>
+  <text x="30" y="34" class="t">방식 1: rename + create + 재열기 신호</text>
+  <rect x="30" y="52" width="190" height="70" class="box"/>
+  <text x="45" y="80">app.log (inode 100)</text><text x="45" y="104">앱이 fd로 열어 쓰는 중</text>
+  <rect x="270" y="52" width="190" height="70" class="box"/>
+  <text x="285" y="80">app.log.1 (inode 100)</text><text x="285" y="104">이름만 바뀐 같은 파일</text>
+  <rect x="510" y="52" width="190" height="70" class="box"/>
+  <text x="525" y="80">app.log (inode 200)</text><text x="525" y="104">create로 새로 만든 빈 파일</text>
+  <rect x="750" y="52" width="180" height="70" class="ok"/>
+  <text x="765" y="80">postrotate: 신호</text><text x="765" y="104">앱이 새 파일 재열기</text>
+  <path class="ln" d="M220 87 H268"/><path class="ln" d="M460 87 H508"/><path class="ln" d="M700 87 H748"/>
+  <text x="30" y="150">신호 전까지 앱은 inode 100에 계속 기록 → 재열기를 해야 새 파일(inode 200)로 전환됩니다.</text>
+  <text x="30" y="215" class="t">방식 2: copytruncate (복사 후 비우기)</text>
+  <rect x="30" y="233" width="190" height="70" class="box"/>
+  <text x="45" y="261">app.log (inode 100)</text><text x="45" y="285">앱이 계속 열어 쓰는 중</text>
+  <rect x="270" y="233" width="190" height="70" class="box"/>
+  <text x="285" y="261">① 내용 복사</text><text x="285" y="285">app.log.1 (inode 300)</text>
+  <rect x="510" y="233" width="190" height="70" class="warn"/>
+  <text x="525" y="261">② 원본 크기를 0으로</text><text x="525" y="285">①~② 사이 기록은 유실</text>
+  <rect x="750" y="233" width="180" height="70" class="ok"/>
+  <text x="765" y="261">앱 재시작·신호 불필요</text><text x="765" y="285">같은 inode 계속 사용</text>
+  <path class="ln" d="M220 268 H268"/><path class="ln" d="M460 268 H508"/><path class="ln" d="M700 268 H748"/>
+  <text x="30" y="335">앱이 O_APPEND로 열었다면 비운 뒤 0 위치부터 이어 쓰지만, 복사~비우기 틈의 줄은 어느 쪽에도 남지 않습니다.</text>
+  <text x="30" y="385" style="font-size:13px;fill:#64748b">이미지 출처: 직접 제작</text>
+</svg>

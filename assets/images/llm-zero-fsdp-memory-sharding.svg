@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="DDP, ZeRO-1, ZeRO-2, ZeRO-3에서 GPU 한 장이 들고 있는 파라미터, 그래디언트, 옵티마이저 상태의 비율 비교">
+  <style>
+    text{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-size:14px;fill:#1f2937}
+    .t{font-size:18px;font-weight:700}
+    .p{fill:#c7d2fe;stroke:#4f46e5;stroke-width:1.5}
+    .g{fill:#fde68a;stroke:#d97706;stroke-width:1.5}
+    .o{fill:#bbf7d0;stroke:#059669;stroke-width:1.5}
+    .s{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5;stroke-dasharray:4 3}
+  </style>
+  <rect width="960" height="440" fill="#fff"/>
+  <text x="30" y="32" class="t">GPU 한 장(N개 중 1장)이 들고 있는 학습 상태 — 폭은 바이트 비율(파라미터 Ψ당 2 : 2 : 12)</text>
+  <g transform="translate(30,60)">
+    <text x="0" y="22">DDP</text>
+    <rect x="130" y="4" width="100" height="28" class="p"/><rect x="230" y="4" width="100" height="28" class="g"/><rect x="330" y="4" width="600" height="28" class="o"/>
+    <text x="140" y="23">파라미터 2Ψ</text><text x="240" y="23">그래디언트 2Ψ</text><text x="340" y="23">옵티마이저 상태 12Ψ → 16Ψ</text>
+    <text x="0" y="92">ZeRO-1</text>
+    <rect x="130" y="74" width="100" height="28" class="p"/><rect x="230" y="74" width="100" height="28" class="g"/><rect x="330" y="74" width="75" height="28" class="o"/><rect x="405" y="74" width="525" height="28" class="s"/>
+    <text x="415" y="93">다른 GPU가 나눠 든 조각 (12Ψ/N만 보유)</text>
+    <text x="0" y="162">ZeRO-2</text>
+    <rect x="130" y="144" width="100" height="28" class="p"/><rect x="230" y="144" width="12" height="28" class="g"/><rect x="242" y="144" width="75" height="28" class="o"/><rect x="317" y="144" width="613" height="28" class="s"/>
+    <text x="327" y="163">그래디언트와 옵티마이저 상태를 샤딩</text>
+    <text x="0" y="232">ZeRO-3 / FSDP</text>
+    <rect x="130" y="214" width="12" height="28" class="p"/><rect x="142" y="214" width="12" height="28" class="g"/><rect x="154" y="214" width="75" height="28" class="o"/><rect x="229" y="214" width="701" height="28" class="s"/>
+    <text x="239" y="233">파라미터까지 샤딩 → 계층 계산 직전에 all-gather로 잠시 모음</text>
+  </g>
+  <rect x="30" y="330" width="14" height="14" class="p"/><text x="50" y="342">파라미터(fp16/bf16)</text>
+  <rect x="200" y="330" width="14" height="14" class="g"/><text x="220" y="342">그래디언트(fp16/bf16)</text>
+  <rect x="380" y="330" width="14" height="14" class="o"/><text x="400" y="342">fp32 마스터 가중치 + Adam 모멘텀 + 분산 (12Ψ)</text>
+  <rect x="730" y="330" width="14" height="14" class="s"/><text x="750" y="342">다른 GPU가 보유</text>
+  <text x="30" y="385">활성값(activation)은 이 도식에 없으며 샤딩되지 않습니다. 비율은 ZeRO 논문의 Adam 혼합 정밀도 가정(K=12)을 따릅니다.</text>
+  <text x="30" y="420" style="font-size:13px;fill:#64748b">이미지 출처: 직접 제작</text>
+</svg>
