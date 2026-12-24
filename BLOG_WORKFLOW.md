@@ -19,9 +19,9 @@ git status --short
 
 매일 오전 8시(KST) Claude Code 클라우드 루틴이 `AGENTS.md`를 읽고 다음을 수행한다. 사람이 직접 쓸 때도 같은 순서를 따른다.
 
-1. `_posts` 전체와 대조해 주제 중복이 없는 새 주제 두 개를 고른다. 카테고리는 최근 글 기준으로 `QA → DBA → Infrastructure → AI`를 순환한다.
+1. `_posts` 전체와 대조해 주제 중복이 없는 새 주제 하나를 고른다. 카테고리는 가장 오래 쓰지 않은 것을 고른다.
 2. 공식 문서·표준·논문 등 신뢰할 수 있는 원문을 조사한다.
-3. `_posts/YYYY-MM-DD-slug.md`로 두 글을 작성한다.
+3. `_posts/YYYY-MM-DD-slug.md`로 글 한 편을 작성한다. 실행할 수 있는 예제는 직접 돌려 결과를 싣고, 완성 후 전체를 다시 읽어 고친다.
 4. 분량·필수 섹션·시각 자료·링크·Liquid 문법을 검증하고, 로컬 Jekyll 빌드를 통과시킨다.
 5. `main`에 커밋·푸시하고, GitHub Pages 배포 성공과 라이브 URL HTTP 200을 확인한다.
 
@@ -71,7 +71,7 @@ Jekyll은 본문의 이중 중괄호와 중괄호+퍼센트 문법을 Liquid로 
 git diff --check
 git add _posts assets
 git diff --cached --check
-git commit -m "docs: add <topic1> and <topic2> guides"
+git commit -m "docs: add <topic> guide"
 git push origin main
 ```
 
