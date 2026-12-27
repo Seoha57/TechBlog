@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc"><title id="title">MySQL에서 문자가 변환되는 네 구간과 깨짐 증상</title><desc id="desc">클라이언트 바이트를 서버가 character_set_client로 해석하고 character_set_connection으로 변환한 뒤 컬럼 문자 집합으로 저장하며, 조회할 때 character_set_results로 변환하는 흐름. 아래에는 네 가지 증상과 의심 구간, 복구 가능성이 있다</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a2f55"/></marker></defs><rect width="1100" height="600" rx="28" fill="#f4f7fd"/><g font-family="sans-serif"><text x="50" y="52" font-size="24" font-weight="700" fill="#1a2f55" text-anchor="start">글자가 저장되고 돌아오는 길, 그리고 깨지는 지점</text>
+<text x="50" y="80" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">위쪽은 저장, 아래쪽은 조회. 한 구간이라도 설정이 다르면 결과가 달라진다</text>
+<rect x="50" y="110" width="290" height="110" rx="14" fill="#ffffff" stroke="#6f8fc4" stroke-width="1.5"/>
+<text x="195" y="143" font-size="17" font-weight="700" fill="#1a2f55" text-anchor="middle">1. 클라이언트가 보낸 바이트</text>
+<text x="195" y="172" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="middle">프로그램이 실제로 만든 바이트</text>
+<text x="195" y="197" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="middle">한 = ED 95 9C</text>
+<rect x="405" y="110" width="290" height="110" rx="14" fill="#ffffff" stroke="#6f8fc4" stroke-width="1.5"/>
+<text x="550" y="143" font-size="17" font-weight="700" fill="#1a2f55" text-anchor="middle">2. 서버의 해석</text>
+<text x="550" y="172" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="middle">character_set_client로 읽고</text>
+<text x="550" y="197" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="middle">character_set_connection으로 변환</text>
+<rect x="760" y="110" width="290" height="110" rx="14" fill="#ffffff" stroke="#6f8fc4" stroke-width="1.5"/>
+<text x="905" y="143" font-size="17" font-weight="700" fill="#1a2f55" text-anchor="middle">3. 컬럼에 저장</text>
+<text x="905" y="172" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="middle">컬럼의 문자 집합으로</text>
+<text x="905" y="197" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="middle">바꿔 디스크에 기록</text>
+<line x1="340" y1="165" x2="401" y2="165" stroke="#1a2f55" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="695" y1="165" x2="756" y2="165" stroke="#1a2f55" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="905" y1="222" x2="905" y2="266" stroke="#1a2f55" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="405" y="270" width="645" height="64" rx="14" fill="#e6eefb" stroke="#6f8fc4" stroke-width="1.5"/>
+<text x="727" y="297" font-size="17" font-weight="700" fill="#1a2f55" text-anchor="middle">4. 조회 결과를 character_set_results로 변환해 전송</text>
+<text x="727" y="321" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="middle">여기서만 깨졌다면 저장된 데이터는 멀쩡하다</text>
+<line x1="403" y1="302" x2="344" y2="302" stroke="#1a2f55" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="50" y="270" width="290" height="64" rx="14" fill="#ffffff" stroke="#6f8fc4" stroke-width="1.5"/>
+<text x="195" y="308" font-size="17" font-weight="700" fill="#1a2f55" text-anchor="middle">화면에 표시</text>
+<text x="50" y="378" font-size="20" font-weight="700" fill="#1a2f55" text-anchor="start">증상별로 의심할 구간</text>
+<rect x="50" y="396" width="1000" height="38" rx="8" fill="#ffffff" stroke="#d9e1f0"/>
+<text x="66" y="421" font-size="15" font-weight="700" fill="#1a2f55" text-anchor="start">í•œê¸€ 처럼 보임</text>
+<text x="385" y="421" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">2번: UTF-8 바이트를 latin1로 해석해 이중 변환</text>
+<text x="1034" y="421" font-size="15" font-weight="700" fill="#3f8a4c" text-anchor="end">되돌릴 수 있는 경우가 많음</text>
+<rect x="50" y="442" width="1000" height="38" rx="8" fill="#ffffff" stroke="#d9e1f0"/>
+<text x="66" y="467" font-size="15" font-weight="700" fill="#1a2f55" text-anchor="start">저장할 때 ERROR 1366</text>
+<text x="385" y="467" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">2번이나 3번: utf8mb3 또는 latin1이 글자를 담지 못함</text>
+<text x="1034" y="467" font-size="15" font-weight="700" fill="#3f8a4c" text-anchor="end">저장이 거부되어 손상 없음</text>
+<rect x="50" y="488" width="1000" height="38" rx="8" fill="#ffffff" stroke="#d9e1f0"/>
+<text x="66" y="513" font-size="15" font-weight="700" fill="#1a2f55" text-anchor="start">? 이고 HEX가 F09F918D 등 원래 값</text>
+<text x="385" y="513" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">4번: 조회 연결만 utf8mb3 또는 latin1</text>
+<text x="1034" y="513" font-size="15" font-weight="700" fill="#3f8a4c" text-anchor="end">연결 설정만 고치면 됨</text>
+<rect x="50" y="534" width="1000" height="38" rx="8" fill="#ffffff" stroke="#d9e1f0"/>
+<text x="66" y="559" font-size="15" font-weight="700" fill="#1a2f55" text-anchor="start">? 이고 HEX가 3F</text>
+<text x="385" y="559" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">2번이나 3번: 비엄격 모드에서 물음표로 바꿔 저장</text>
+<text x="1034" y="559" font-size="15" font-weight="700" fill="#c0392b" text-anchor="end">원본이 사라져 복구 불가</text></g></svg>
