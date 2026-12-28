@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">열린 파일 한도의 네 겹과 같은 오류를 내는 inotify 한도</title>
+<desc id="desc">바깥부터 시스템 전체 한도 fs.file-max, 하드 한도의 천장 fs.nr_open, 프로세스 하드 한도, 소프트 한도가 겹쳐 있다. 소프트 한도에 닿으면 EMFILE, 시스템 전체 한도에 닿으면 ENFILE이 난다. inotify 인스턴스 한도는 별도이지만 똑같이 EMFILE을 낸다.</desc>
+<style>text{font-family:Arial,'Noto Sans KR',sans-serif;fill:#18201c}.t{font-size:32px;font-weight:700}.h{font-size:22px;font-weight:700}.s{font-size:18px;fill:#4d5a52}.e{font-size:21px;font-weight:700;fill:#a33b2a}</style>
+<rect width="1200" height="760" rx="36" fill="#f5faf6"/>
+<text x="60" y="70" class="t">파일 하나를 열 때 통과해야 하는 한도</text>
+<rect x="60" y="105" width="720" height="600" rx="24" fill="#ffffff" stroke="#76b991" stroke-width="3"/>
+<text x="90" y="145" class="h">시스템 전체: fs.file-max</text><text x="90" y="173" class="s">모든 프로세스가 연 파일의 합계</text>
+<rect x="100" y="200" width="640" height="475" rx="22" fill="#eef7f0" stroke="#76b991" stroke-width="3"/>
+<text x="130" y="240" class="h">하드 한도의 천장: fs.nr_open</text><text x="130" y="268" class="s">기본 1,048,576. root도 하드를 이 값 위로 못 올림</text>
+<rect x="140" y="295" width="560" height="350" rx="20" fill="#dff0e4" stroke="#4f9a70" stroke-width="3"/>
+<text x="170" y="335" class="h">프로세스 하드 한도 (ulimit -Hn)</text><text x="170" y="363" class="s">일반 사용자가 소프트를 올릴 수 있는 끝</text>
+<rect x="180" y="390" width="480" height="225" rx="18" fill="#fff7e8" stroke="#d9a441" stroke-width="4"/>
+<text x="210" y="430" class="h">프로세스 소프트 한도 (ulimit -Sn)</text><text x="210" y="458" class="s">커널이 실제로 검사하는 값. 1024인 경우가 많음</text>
+<g font-size="18"><rect x="210" y="485" width="60" height="44" rx="8" fill="#fff" stroke="#b98a2f" stroke-width="2"/><rect x="278" y="485" width="60" height="44" rx="8" fill="#fff" stroke="#b98a2f" stroke-width="2"/><rect x="346" y="485" width="60" height="44" rx="8" fill="#fff" stroke="#b98a2f" stroke-width="2"/><rect x="414" y="485" width="130" height="44" rx="8" fill="#fff" stroke="#b98a2f" stroke-width="2"/><rect x="552" y="485" width="80" height="44" rx="8" fill="#fff" stroke="#b98a2f" stroke-width="2"/>
+<text x="234" y="513">0</text><text x="302" y="513">1</text><text x="370" y="513">2</text><text x="470" y="513">...</text><text x="570" y="513">1023</text></g>
+<text x="210" y="565" class="s">fd는 비어 있는 가장 작은 번호부터 받음</text><text x="210" y="592" class="s">파일 · 소켓 · 파이프가 같은 번호표를 나눠 씀</text>
+<path d="M780 150H842" stroke="#a33b2a" stroke-width="4"/><path d="m832 141 12 9-12 9" fill="none" stroke="#a33b2a" stroke-width="4"/>
+<rect x="850" y="105" width="300" height="100" rx="16" fill="#fdeeea" stroke="#d98673" stroke-width="3"/><text x="872" y="145" class="e">ENFILE</text><text x="872" y="175" class="s">Too many open files in system</text>
+<path d="M660 500H842" stroke="#a33b2a" stroke-width="4"/><path d="m832 491 12 9-12 9" fill="none" stroke="#a33b2a" stroke-width="4"/>
+<rect x="850" y="450" width="300" height="100" rx="16" fill="#fdeeea" stroke="#d98673" stroke-width="3"/><text x="872" y="490" class="e">EMFILE</text><text x="872" y="520" class="s">Too many open files</text>
+<path d="M1000 620V560" stroke="#a33b2a" stroke-width="4" stroke-dasharray="8 7"/><path d="m991 570 9-12 9 12" fill="none" stroke="#a33b2a" stroke-width="4"/>
+<rect x="850" y="622" width="300" height="83" rx="16" fill="#eef1fb" stroke="#8494cc" stroke-width="3"/><text x="872" y="656" class="h">별도 한도: inotify</text><text x="872" y="684" class="s">max_user_instances (기본 128)</text>
+</svg>
