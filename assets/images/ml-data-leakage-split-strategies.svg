@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="무작위 분할, 그룹 분할, 시간 분할에서 고객별 월별 행이 학습과 시험으로 나뉘는 모습">
+<style>text{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-size:14px;fill:#1f2937}.t{font-size:18px;font-weight:700}.b{font-weight:700;font-size:15px}.s{font-size:13px;fill:#475569}.x{fill:#eef2ff;stroke:#4f46e5;stroke-width:2}.y{fill:#ecfdf5;stroke:#059669;stroke-width:2}.z{fill:#fff7ed;stroke:#ea580c;stroke-width:2}.tr{fill:#c7d2fe;stroke:#4f46e5}.te{fill:#fdba74;stroke:#c2410c}.no{fill:#f8fafc;stroke:#94a3b8;stroke-dasharray:4 3}</style>
+<rect width="960" height="420" fill="#fff"/>
+<text x="30" y="34" class="t">같은 데이터, 세 가지 분할</text>
+<rect x="330" y="20" width="18" height="18" class="tr"/><text x="356" y="34">학습 (A)</text><rect x="440" y="20" width="18" height="18" class="te"/><text x="466" y="34">시험 (B)</text><rect x="550" y="20" width="18" height="18" class="no"/><text x="576" y="34">비움: 정답이 아직 확정되지 않은 행</text>
+<text x="30" y="76" class="b">무작위 분할</text><text x="30" y="97" class="s">KFold(shuffle=True)</text>
+<text x="111" y="126" class="s" text-anchor="middle">1월</text>
+<text x="145" y="126" class="s" text-anchor="middle">2월</text>
+<text x="179" y="126" class="s" text-anchor="middle">3월</text>
+<text x="213" y="126" class="s" text-anchor="middle">4월</text>
+<text x="247" y="126" class="s" text-anchor="middle">5월</text>
+<text x="281" y="126" class="s" text-anchor="middle">6월</text>
+<text x="30" y="156">고객 A</text>
+<rect x="96" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="111" y="156" text-anchor="middle">A</text>
+<rect x="130" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="145" y="156" text-anchor="middle">A</text>
+<rect x="164" y="136" width="30" height="30" rx="4" class="te"/>
+<text x="179" y="156" text-anchor="middle">B</text>
+<rect x="198" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="213" y="156" text-anchor="middle">A</text>
+<rect x="232" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="247" y="156" text-anchor="middle">A</text>
+<rect x="266" y="136" width="30" height="30" rx="4" class="te"/>
+<text x="281" y="156" text-anchor="middle">B</text>
+<text x="30" y="192">고객 B</text>
+<rect x="96" y="172" width="30" height="30" rx="4" class="te"/>
+<text x="111" y="192" text-anchor="middle">B</text>
+<rect x="130" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="145" y="192" text-anchor="middle">A</text>
+<rect x="164" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="179" y="192" text-anchor="middle">A</text>
+<rect x="198" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="213" y="192" text-anchor="middle">A</text>
+<rect x="232" y="172" width="30" height="30" rx="4" class="te"/>
+<text x="247" y="192" text-anchor="middle">B</text>
+<rect x="266" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="281" y="192" text-anchor="middle">A</text>
+<text x="30" y="228">고객 C</text>
+<rect x="96" y="208" width="30" height="30" rx="4" class="tr"/>
+<text x="111" y="228" text-anchor="middle">A</text>
+<rect x="130" y="208" width="30" height="30" rx="4" class="tr"/>
+<text x="145" y="228" text-anchor="middle">A</text>
+<rect x="164" y="208" width="30" height="30" rx="4" class="te"/>
+<text x="179" y="228" text-anchor="middle">B</text>
+<rect x="198" y="208" width="30" height="30" rx="4" class="tr"/>
+<text x="213" y="228" text-anchor="middle">A</text>
+<rect x="232" y="208" width="30" height="30" rx="4" class="te"/>
+<text x="247" y="228" text-anchor="middle">B</text>
+<rect x="266" y="208" width="30" height="30" rx="4" class="tr"/>
+<text x="281" y="228" text-anchor="middle">A</text>
+<text x="30" y="264">고객 D</text>
+<rect x="96" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="111" y="264" text-anchor="middle">A</text>
+<rect x="130" y="244" width="30" height="30" rx="4" class="te"/>
+<text x="145" y="264" text-anchor="middle">B</text>
+<rect x="164" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="179" y="264" text-anchor="middle">A</text>
+<rect x="198" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="213" y="264" text-anchor="middle">A</text>
+<rect x="232" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="247" y="264" text-anchor="middle">A</text>
+<rect x="266" y="244" width="30" height="30" rx="4" class="te"/>
+<text x="281" y="264" text-anchor="middle">B</text>
+<text x="30" y="300">고객 E</text>
+<rect x="96" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="111" y="300" text-anchor="middle">A</text>
+<rect x="130" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="145" y="300" text-anchor="middle">A</text>
+<rect x="164" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="179" y="300" text-anchor="middle">A</text>
+<rect x="198" y="280" width="30" height="30" rx="4" class="te"/>
+<text x="213" y="300" text-anchor="middle">B</text>
+<rect x="232" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="247" y="300" text-anchor="middle">A</text>
+<rect x="266" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="281" y="300" text-anchor="middle">A</text>
+<rect x="30" y="334" width="274" height="62" rx="8" class="z"/>
+<text x="44" y="359">모든 고객이 양쪽에 존재</text>
+<text x="44" y="382">나중 달로 이전 달을 맞힘</text>
+<text x="340" y="76" class="b">그룹 분할</text><text x="340" y="97" class="s">GroupKFold</text>
+<text x="421" y="126" class="s" text-anchor="middle">1월</text>
+<text x="455" y="126" class="s" text-anchor="middle">2월</text>
+<text x="489" y="126" class="s" text-anchor="middle">3월</text>
+<text x="523" y="126" class="s" text-anchor="middle">4월</text>
+<text x="557" y="126" class="s" text-anchor="middle">5월</text>
+<text x="591" y="126" class="s" text-anchor="middle">6월</text>
+<text x="340" y="156">고객 A</text>
+<rect x="406" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="421" y="156" text-anchor="middle">A</text>
+<rect x="440" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="455" y="156" text-anchor="middle">A</text>
+<rect x="474" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="489" y="156" text-anchor="middle">A</text>
+<rect x="508" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="523" y="156" text-anchor="middle">A</text>
+<rect x="542" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="557" y="156" text-anchor="middle">A</text>
+<rect x="576" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="591" y="156" text-anchor="middle">A</text>
+<text x="340" y="192">고객 B</text>
+<rect x="406" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="421" y="192" text-anchor="middle">A</text>
+<rect x="440" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="455" y="192" text-anchor="middle">A</text>
+<rect x="474" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="489" y="192" text-anchor="middle">A</text>
+<rect x="508" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="523" y="192" text-anchor="middle">A</text>
+<rect x="542" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="557" y="192" text-anchor="middle">A</text>
+<rect x="576" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="591" y="192" text-anchor="middle">A</text>
+<text x="340" y="228">고객 C</text>
+<rect x="406" y="208" width="30" height="30" rx="4" class="te"/>
+<text x="421" y="228" text-anchor="middle">B</text>
+<rect x="440" y="208" width="30" height="30" rx="4" class="te"/>
+<text x="455" y="228" text-anchor="middle">B</text>
+<rect x="474" y="208" width="30" height="30" rx="4" class="te"/>
+<text x="489" y="228" text-anchor="middle">B</text>
+<rect x="508" y="208" width="30" height="30" rx="4" class="te"/>
+<text x="523" y="228" text-anchor="middle">B</text>
+<rect x="542" y="208" width="30" height="30" rx="4" class="te"/>
+<text x="557" y="228" text-anchor="middle">B</text>
+<rect x="576" y="208" width="30" height="30" rx="4" class="te"/>
+<text x="591" y="228" text-anchor="middle">B</text>
+<text x="340" y="264">고객 D</text>
+<rect x="406" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="421" y="264" text-anchor="middle">A</text>
+<rect x="440" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="455" y="264" text-anchor="middle">A</text>
+<rect x="474" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="489" y="264" text-anchor="middle">A</text>
+<rect x="508" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="523" y="264" text-anchor="middle">A</text>
+<rect x="542" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="557" y="264" text-anchor="middle">A</text>
+<rect x="576" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="591" y="264" text-anchor="middle">A</text>
+<text x="340" y="300">고객 E</text>
+<rect x="406" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="421" y="300" text-anchor="middle">A</text>
+<rect x="440" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="455" y="300" text-anchor="middle">A</text>
+<rect x="474" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="489" y="300" text-anchor="middle">A</text>
+<rect x="508" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="523" y="300" text-anchor="middle">A</text>
+<rect x="542" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="557" y="300" text-anchor="middle">A</text>
+<rect x="576" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="591" y="300" text-anchor="middle">A</text>
+<rect x="340" y="334" width="274" height="62" rx="8" class="y"/>
+<text x="354" y="359">고객 C는 시험에만 존재</text>
+<text x="354" y="382">새 고객에 대한 성능을 측정</text>
+<text x="650" y="76" class="b">시간 분할</text><text x="650" y="97" class="s">날짜 기준, 경계 비움</text>
+<text x="731" y="126" class="s" text-anchor="middle">1월</text>
+<text x="765" y="126" class="s" text-anchor="middle">2월</text>
+<text x="799" y="126" class="s" text-anchor="middle">3월</text>
+<text x="833" y="126" class="s" text-anchor="middle">4월</text>
+<text x="867" y="126" class="s" text-anchor="middle">5월</text>
+<text x="901" y="126" class="s" text-anchor="middle">6월</text>
+<text x="650" y="156">고객 A</text>
+<rect x="716" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="731" y="156" text-anchor="middle">A</text>
+<rect x="750" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="765" y="156" text-anchor="middle">A</text>
+<rect x="784" y="136" width="30" height="30" rx="4" class="tr"/>
+<text x="799" y="156" text-anchor="middle">A</text>
+<rect x="818" y="136" width="30" height="30" rx="4" class="no"/>
+<rect x="852" y="136" width="30" height="30" rx="4" class="te"/>
+<text x="867" y="156" text-anchor="middle">B</text>
+<rect x="886" y="136" width="30" height="30" rx="4" class="te"/>
+<text x="901" y="156" text-anchor="middle">B</text>
+<text x="650" y="192">고객 B</text>
+<rect x="716" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="731" y="192" text-anchor="middle">A</text>
+<rect x="750" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="765" y="192" text-anchor="middle">A</text>
+<rect x="784" y="172" width="30" height="30" rx="4" class="tr"/>
+<text x="799" y="192" text-anchor="middle">A</text>
+<rect x="818" y="172" width="30" height="30" rx="4" class="no"/>
+<rect x="852" y="172" width="30" height="30" rx="4" class="te"/>
+<text x="867" y="192" text-anchor="middle">B</text>
+<rect x="886" y="172" width="30" height="30" rx="4" class="te"/>
+<text x="901" y="192" text-anchor="middle">B</text>
+<text x="650" y="228">고객 C</text>
+<rect x="716" y="208" width="30" height="30" rx="4" class="tr"/>
+<text x="731" y="228" text-anchor="middle">A</text>
+<rect x="750" y="208" width="30" height="30" rx="4" class="tr"/>
+<text x="765" y="228" text-anchor="middle">A</text>
+<rect x="784" y="208" width="30" height="30" rx="4" class="tr"/>
+<text x="799" y="228" text-anchor="middle">A</text>
+<rect x="818" y="208" width="30" height="30" rx="4" class="no"/>
+<rect x="852" y="208" width="30" height="30" rx="4" class="te"/>
+<text x="867" y="228" text-anchor="middle">B</text>
+<rect x="886" y="208" width="30" height="30" rx="4" class="te"/>
+<text x="901" y="228" text-anchor="middle">B</text>
+<text x="650" y="264">고객 D</text>
+<rect x="716" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="731" y="264" text-anchor="middle">A</text>
+<rect x="750" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="765" y="264" text-anchor="middle">A</text>
+<rect x="784" y="244" width="30" height="30" rx="4" class="tr"/>
+<text x="799" y="264" text-anchor="middle">A</text>
+<rect x="818" y="244" width="30" height="30" rx="4" class="no"/>
+<rect x="852" y="244" width="30" height="30" rx="4" class="te"/>
+<text x="867" y="264" text-anchor="middle">B</text>
+<rect x="886" y="244" width="30" height="30" rx="4" class="te"/>
+<text x="901" y="264" text-anchor="middle">B</text>
+<text x="650" y="300">고객 E</text>
+<rect x="716" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="731" y="300" text-anchor="middle">A</text>
+<rect x="750" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="765" y="300" text-anchor="middle">A</text>
+<rect x="784" y="280" width="30" height="30" rx="4" class="tr"/>
+<text x="799" y="300" text-anchor="middle">A</text>
+<rect x="818" y="280" width="30" height="30" rx="4" class="no"/>
+<rect x="852" y="280" width="30" height="30" rx="4" class="te"/>
+<text x="867" y="300" text-anchor="middle">B</text>
+<rect x="886" y="280" width="30" height="30" rx="4" class="te"/>
+<text x="901" y="300" text-anchor="middle">B</text>
+<rect x="650" y="334" width="274" height="62" rx="8" class="y"/>
+<text x="664" y="359">과거로 학습하고 미래로 시험</text>
+<text x="664" y="382">다음 달 예측 성능을 측정</text>
+</svg>

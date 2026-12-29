@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-label="예측 시점 전후의 관측 구간과 정답 구간, 쓸 수 있는 기록과 쓸 수 없는 기록">
+<style>text{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-size:14px;fill:#1f2937}.t{font-size:18px;font-weight:700}.b{font-weight:700;font-size:15px}.s{font-size:13px;fill:#475569}.x{fill:#eef2ff;stroke:#4f46e5;stroke-width:2}.y{fill:#ecfdf5;stroke:#059669;stroke-width:2}.z{fill:#fff7ed;stroke:#ea580c;stroke-width:2}.tr{fill:#c7d2fe;stroke:#4f46e5}.te{fill:#fdba74;stroke:#c2410c}.no{fill:#f8fafc;stroke:#94a3b8;stroke-dasharray:4 3}</style>
+<rect width="960" height="430" fill="#fff"/>
+<text x="30" y="34" class="t">예측 시점이 쓸 수 있는 기록을 가른다</text>
+<rect x="30" y="54" width="446" height="58" rx="8" class="y"/><text x="46" y="78" class="b">관측 구간: 특성을 만든다</text><text x="46" y="100" class="s">예측 시점 이전</text>
+<rect x="484" y="54" width="446" height="58" rx="8" class="z"/><text x="500" y="78" class="b">정답 구간: 30일 안에 해지했는가</text><text x="500" y="100" class="s">운영에서는 아직 존재하지 않는다</text>
+<path d="M480 46V330" stroke="#1f2937" stroke-width="2.5"/><text x="480" y="352" class="b" text-anchor="middle">예측 시점 6월 1일 0시</text>
+<circle cx="190" cy="160" r="7" fill="#059669"/>
+<text x="190" y="190" text-anchor="middle">5월 10일 문의, 당일 적재</text><text x="190" y="210" class="s" text-anchor="middle">사용 가능</text>
+<circle cx="400" cy="240" r="7" fill="#ea580c"/><path d="M409 240H551" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/><rect x="554" y="234" width="12" height="12" fill="#ea580c"/>
+<text x="385" y="245" text-anchor="end">5월 31일 문의 발생</text><text x="575" y="245">6월 2일 적재: 예측할 때 몰랐던 기록</text>
+<circle cx="760" cy="160" r="7" fill="#ea580c"/>
+<text x="760" y="190" text-anchor="middle">6월 20일 해지, 환불 문의</text><text x="760" y="210" class="s" text-anchor="middle">사용 불가: 정답의 결과</text>
+<path d="M30 300H922" stroke="#475569" stroke-width="2"/><path d="M930 300l-10-5v10z" fill="#475569"/><text x="920" y="322" class="s" text-anchor="end">시간</text>
+<text x="30" y="386"><tspan class="b">안전한 조건</tspan>  recorded_at &lt; predict_at</text><text x="30" y="411"><tspan class="b">최소 조건</tspan>  event_at &lt; predict_at (늦게 적재된 기록은 막지 못한다)</text>
+</svg>
