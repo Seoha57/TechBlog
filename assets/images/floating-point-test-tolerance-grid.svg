@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc"><title id="title">0.3 주변의 double 눈금과 허용 오차의 위치</title><desc id="desc">위쪽은 0.3 주변에 있는 이웃한 두 double 값 사이에서 수학의 0.3은 왼쪽 눈금에 가깝고 0.1과 0.2의 double을 더한 정확한 합은 정중앙에 있어 짝수 규칙으로 오른쪽 눈금에 저장된다는 것을 보여 준다. 아래쪽은 허용 오차를 계산 오차보다 크고 잡아야 할 가장 작은 결함보다 작게 두어야 한다는 것을 보여 준다.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#3b5f9a"/></marker></defs><rect width="1100" height="620" rx="28" fill="#f4f7fd"/><g font-family="sans-serif" text-anchor="middle">
+<text x="50" y="50" text-anchor="start" font-size="24" font-weight="700" fill="#1a2f55">1. 0.3과 0.1 + 0.2는 이웃한 서로 다른 눈금에 저장된다</text>
+<path d="M120 190H980" stroke="#1a2f55" stroke-width="3"/>
+<path d="M250 165V215M850 165V215" stroke="#1a2f55" stroke-width="5"/>
+<circle cx="370" cy="190" r="9" fill="#2f7d46"/><circle cx="550" cy="190" r="9" fill="#c0504d"/>
+<text x="250" y="245" font-size="16" font-weight="700" fill="#1a2f55">코드에 쓴 0.3</text><text x="250" y="268" font-size="14" fill="#1a2f55">0.29999999999999998890…</text>
+<text x="850" y="245" font-size="16" font-weight="700" fill="#1a2f55">0.1 + 0.2의 결과</text><text x="850" y="268" font-size="14" fill="#1a2f55">0.30000000000000004441…</text>
+<text x="370" y="112" font-size="15" font-weight="700" fill="#2f7d46">수학의 0.3</text><path d="M362 120C330 125 280 135 258 158" stroke="#3b5f9a" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="600" y="112" font-size="15" font-weight="700" fill="#a33a37">두 double을 정확히 더한 값(정중앙)</text><path d="M620 120C700 122 800 130 842 158" stroke="#3b5f9a" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="550" y="300" font-size="15" fill="#1a2f55">눈금 간격(1 ulp) = 약 5.55 × 10⁻¹⁷, 이 사이의 값은 저장할 수 없다</text>
+<path d="M50 335H1050" stroke="#b9c7e2" stroke-width="2"/>
+<text x="50" y="385" text-anchor="start" font-size="24" font-weight="700" fill="#1a2f55">2. 허용 오차는 계산 오차와 결함 사이에 둔다</text>
+<rect x="80" y="425" width="280" height="80" rx="14" fill="#e4f3e6" stroke="#5f9a68"/><text x="220" y="459" font-size="17" font-weight="700" fill="#1f4a28">정상적인 계산 오차</text><text x="220" y="484" font-size="14" fill="#1f4a28">통과시켜야 한다</text>
+<rect x="410" y="425" width="280" height="80" rx="14" fill="#fff4dc" stroke="#d4a64a"/><text x="550" y="459" font-size="17" font-weight="700" fill="#5a3f00">허용 오차</text><text x="550" y="484" font-size="14" fill="#5a3f00">업무 단위에서 정한다</text>
+<rect x="740" y="425" width="280" height="80" rx="14" fill="#f9e3e3" stroke="#c07070"/><text x="880" y="459" font-size="17" font-weight="700" fill="#5a1a1a">잡아야 할 최소 결함</text><text x="880" y="484" font-size="14" fill="#5a1a1a">실패시켜야 한다</text>
+<text x="385" y="475" font-size="26" font-weight="700" fill="#1a2f55">&lt;</text><text x="715" y="475" font-size="26" font-weight="700" fill="#1a2f55">&lt;</text>
+<text x="550" y="550" font-size="15" fill="#1a2f55">사이에 둘 값이 없으면 허용 오차가 아니라 자료형을 바꾼다</text><text x="550" y="577" font-size="15" fill="#1a2f55">금액은 정수나 십진 자료형으로 계산하고 정확히 비교한다</text></g></svg>
