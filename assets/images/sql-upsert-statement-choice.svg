@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 530" role="img" aria-labelledby="title desc"><title id="title">충돌 처리 문장 선택표</title><desc id="desc">덮어쓰기, 건너뛰기, 기존 행 반환, 최신 값만 반영, 원본에 없는 행 정리라는 다섯 목적별로 PostgreSQL과 MySQL의 문장을 짝지은 표</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a2f55"/></marker></defs><rect width="1100" height="530" rx="28" fill="#f4f7fd"/><g font-family="sans-serif">
+<text x="50" y="52" font-size="24" font-weight="700" fill="#1a2f55" text-anchor="start">충돌했을 때 원하는 결과로 문장 고르기</text>
+<text x="50" y="80" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">먼저 확인: 중복 기준 컬럼에 유니크 제약이 있는가? 없으면 아래 어느 것도 중복을 막지 못한다</text>
+<text x="66" y="122" font-size="15" font-weight="700" fill="#1a2f55" text-anchor="start">충돌하면 하고 싶은 일</text>
+<text x="420" y="122" font-size="15" font-weight="700" fill="#1a2f55" text-anchor="start">PostgreSQL</text>
+<text x="760" y="122" font-size="15" font-weight="700" fill="#1a2f55" text-anchor="start">MySQL</text>
+<rect x="50" y="138" width="1000" height="54" rx="12" fill="#ffffff" stroke="#6f8fc4" stroke-width="1.5"/>
+<text x="66" y="171" font-size="16" font-weight="700" fill="#1a2f55" text-anchor="start">새 값으로 덮거나 더한다</text>
+<text x="420" y="171" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">ON CONFLICT DO UPDATE</text>
+<text x="760" y="171" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">ON DUPLICATE KEY UPDATE</text>
+<rect x="50" y="204" width="1000" height="54" rx="12" fill="#ffffff" stroke="#6f8fc4" stroke-width="1.5"/>
+<text x="66" y="237" font-size="16" font-weight="700" fill="#1a2f55" text-anchor="start">그냥 건너뛴다</text>
+<text x="420" y="237" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">ON CONFLICT DO NOTHING</text>
+<text x="760" y="237" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">무변경 ON DUPLICATE KEY UPDATE</text>
+<rect x="50" y="270" width="1000" height="54" rx="12" fill="#ffffff" stroke="#6f8fc4" stroke-width="1.5"/>
+<text x="66" y="303" font-size="16" font-weight="700" fill="#1a2f55" text-anchor="start">기존 행을 돌려받는다</text>
+<text x="420" y="303" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">ON CONFLICT DO SELECT (19)</text>
+<text x="760" y="303" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">id = LAST_INSERT_ID(id)</text>
+<rect x="50" y="336" width="1000" height="54" rx="12" fill="#ffffff" stroke="#6f8fc4" stroke-width="1.5"/>
+<text x="66" y="369" font-size="16" font-weight="700" fill="#1a2f55" text-anchor="start">더 최신일 때만 덮는다</text>
+<text x="420" y="369" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">DO UPDATE ... WHERE</text>
+<text x="760" y="369" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">갱신 값에서 IF / CASE로 비교</text>
+<rect x="50" y="402" width="1000" height="54" rx="12" fill="#ffffff" stroke="#6f8fc4" stroke-width="1.5"/>
+<text x="66" y="435" font-size="16" font-weight="700" fill="#1a2f55" text-anchor="start">원본에 없는 행도 정리한다</text>
+<text x="420" y="435" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">MERGE (NOT MATCHED BY SOURCE, 17)</text>
+<text x="760" y="435" font-size="15" font-weight="400" fill="#1a2f55" text-anchor="start">별도 DELETE 문</text>
+<text x="50" y="496" font-size="15" font-weight="700" fill="#1a2f55" text-anchor="start">어느 문장이든 여러 행을 한 번에 넣는다면 키 순서로 정렬하고, 교착(40P01 / 1213)은 재시도한다</text>
+</g></svg>
