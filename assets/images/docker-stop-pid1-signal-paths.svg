@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">docker stop의 시그널이 네 가지 PID 1 구조에서 도착하는 곳</title>
+<desc id="desc">PID 1이 셸이면 SIGTERM이 버려지고 앱은 모른 채 10초 뒤 SIGKILL로 죽는다. PID 1이 처리기 없는 앱이어도 같다. 처리기 있는 앱이 PID 1이면 요청을 마치고 종료 코드 0으로 끝난다. init이 PID 1이고 그 아래 셸이 있으면 셸만 빨리 죽고 앱은 정리하지 못한다.</desc>
+<style>text{font-family:Arial,'Noto Sans KR',sans-serif;fill:#18201c}.t{font-size:30px;font-weight:700}.h{font-size:20px;font-weight:700}.s{font-size:17px;fill:#4d5a52}.r{font-size:19px;font-weight:700;fill:#a33b2a}.g{font-size:19px;font-weight:700;fill:#1f7a48}</style>
+<rect width="1200" height="800" rx="32" fill="#f5faf6"/>
+<text x="50" y="62" class="t">같은 docker stop, PID 1에 따라 달라지는 결과</text>
+<text x="60" y="108" class="s">보낸 시그널</text><text x="270" y="108" class="s">PID 1</text><text x="590" y="108" class="s">그 아래 프로세스</text><text x="890" y="108" class="s">결과 (직접 실행)</text>
+<g id="rows">
+<rect x="40" y="125" width="1120" height="145" rx="18" fill="#fff" stroke="#d98673" stroke-width="2"/>
+<text x="65" y="205" class="h">SIGTERM</text><path d="M165 198H245" stroke="#a33b2a" stroke-width="4"/><path d="m235 189 12 9-12 9" fill="none" stroke="#a33b2a" stroke-width="4"/>
+<rect x="260" y="155" width="250" height="85" rx="14" fill="#fdeeea" stroke="#d98673" stroke-width="2"/><text x="280" y="190" class="h">sh (처리기 없음)</text><text x="280" y="219" class="s">커널이 시그널을 버림</text>
+<path d="M515 198H565" stroke="#9aa59e" stroke-width="3" stroke-dasharray="7 6"/>
+<rect x="580" y="155" width="250" height="85" rx="14" fill="#f1f3f2" stroke="#9aa59e" stroke-width="2"/><text x="600" y="190" class="h">앱 (처리기 있음)</text><text x="600" y="219" class="s">아무 소식도 못 받음</text>
+<text x="880" y="190" class="r">10초 뒤 SIGKILL</text><text x="880" y="219" class="s">종료 코드 137</text>
+<rect x="40" y="285" width="1120" height="145" rx="18" fill="#fff" stroke="#d98673" stroke-width="2"/>
+<text x="65" y="365" class="h">SIGTERM</text><path d="M165 358H245" stroke="#a33b2a" stroke-width="4"/><path d="m235 349 12 9-12 9" fill="none" stroke="#a33b2a" stroke-width="4"/>
+<rect x="260" y="315" width="250" height="85" rx="14" fill="#fdeeea" stroke="#d98673" stroke-width="2"/><text x="280" y="350" class="h">앱 (처리기 없음)</text><text x="280" y="379" class="s">커널이 시그널을 버림</text>
+<text x="600" y="363" class="s">없음</text>
+<text x="880" y="350" class="r">10초 뒤 SIGKILL</text><text x="880" y="379" class="s">종료 코드 137</text>
+<rect x="40" y="445" width="1120" height="145" rx="18" fill="#fff" stroke="#d9a441" stroke-width="2"/>
+<text x="65" y="525" class="h">SIGTERM</text><path d="M165 518H245" stroke="#4f9a70" stroke-width="4"/><path d="m235 509 12 9-12 9" fill="none" stroke="#4f9a70" stroke-width="4"/>
+<rect x="260" y="475" width="250" height="85" rx="14" fill="#eef1fb" stroke="#8494cc" stroke-width="2"/><text x="280" y="510" class="h">docker-init (tini)</text><text x="280" y="539" class="s">자식에게 시그널 전달</text>
+<path d="M515 518H565" stroke="#4f9a70" stroke-width="4"/><path d="m555 509 12 9-12 9" fill="none" stroke="#4f9a70" stroke-width="4"/>
+<rect x="580" y="475" width="250" height="85" rx="14" fill="#fff7e8" stroke="#d9a441" stroke-width="2"/><text x="600" y="510" class="h">sh → 앱</text><text x="600" y="539" class="s">sh만 죽고 앱은 강제 종료</text>
+<text x="880" y="510" class="r">0.2초, 요청 끊김</text><text x="880" y="539" class="s">종료 코드 143</text>
+<rect x="40" y="605" width="1120" height="145" rx="18" fill="#fff" stroke="#4f9a70" stroke-width="3"/>
+<text x="65" y="685" class="h">SIGTERM</text><path d="M165 678H245" stroke="#4f9a70" stroke-width="4"/><path d="m235 669 12 9-12 9" fill="none" stroke="#4f9a70" stroke-width="4"/>
+<rect x="260" y="635" width="250" height="85" rx="14" fill="#dff0e4" stroke="#4f9a70" stroke-width="2"/><text x="280" y="670" class="h">앱 (처리기 있음)</text><text x="280" y="699" class="s">새 연결 중단, 요청 마무리</text>
+<text x="600" y="683" class="s">없음</text>
+<text x="880" y="670" class="g">2.2초, 요청 완료</text><text x="880" y="699" class="s">종료 코드 0</text>
+</g>
+</svg>
